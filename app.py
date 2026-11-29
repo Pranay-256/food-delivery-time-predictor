@@ -1319,9 +1319,7 @@ with center:
 
             ml_block("", "Model Training", [
                 "Baseline: Decision Tree Regressor (R² = 0.92, MAE = 4.79, RMSE = 6.19)",
-                "Final model: Random Forest Regressor with default settings, 100 trees (R² = 0.95, MAE = 3.72, RMSE = 4.97)",
-                "Hyperparameter tuning (RandomizedSearchCV) was tested but only raised R² from 0.95 to 0.96, "
-                "so it was dropped to keep the model simple, small and fast",
+                "Final model: Random Forest Regressor with default settings, 100 trees (R² = 0.95, MAE = 3.72, RMSE = 4.97)"
             ])
 
         # ── Version history ────────────────────────────────
