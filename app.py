@@ -494,7 +494,7 @@ def render_footer():
         </div>
     </div>
 
-    <p class="footer-credit">Developed by Pranay Jha, Pradeep Singh Negi and Pranav Jha &nbsp;|&nbsp; Powered by Python, Scikit-learn &amp; Streamlit</p>
+    <p class="footer-credit">Developed by Pranay Jha &nbsp;|&nbsp; Powered by Python, Scikit-learn &amp; Streamlit</p>
     """, height=240)
 
 
