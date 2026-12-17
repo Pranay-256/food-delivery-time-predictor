@@ -536,6 +536,7 @@ def load_best_artifacts():
 # ─────────────────────────────────────────────────────────────
 DATASET_FILENAME   = "Food_Delivery_Times.csv"
 DATASET_SOURCE_URL = "https://www.kaggle.com/datasets/denkuznetz/food-delivery-time-prediction"
+GITHUB_REPO_URL    = "https://github.com/Pranay-256/food-delivery-time-predictor"
 
 
 @st.cache_data(show_spinner=False)
@@ -597,7 +598,8 @@ with center:
     if page == "Home":
 
         # ── Hero header ───────────────────────────────────
-        st.markdown("""
+        # Subtitle sits on one line: description  |  Visit GitHub Repository
+        st.markdown(f"""
         <div style="text-align:center; padding:24px 0 6px 0;">
             <h1 style="font-family:'Rajdhani',sans-serif; font-weight:700;
                        font-size:38px; color:#e0c070; margin:0; letter-spacing:1px;">
@@ -606,6 +608,12 @@ with center:
             <p style="font-family:'Rajdhani',sans-serif; font-size:16px;
                       color:#8b949e; margin:6px 0 0 0;">
                 ML-Powered Delivery Time Estimation Using Random Forest
+                <span style="color:#8b949e; margin:0 12px;">|</span>
+                <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer"
+                   style="font-family:'Rajdhani',sans-serif; font-size:16px;
+                          font-weight:600; color:#2dd4bf;">
+                    Visit GitHub Repository ↗
+                </a>
             </p>
         </div>
         """, unsafe_allow_html=True)
