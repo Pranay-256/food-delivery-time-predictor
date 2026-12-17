@@ -504,15 +504,20 @@ def render_footer():
 @st.cache_resource
 def load_artifacts():
     """
-    Loads the trained RandomForestRegressor and the dict of LabelEncoders
-    from disk. Cached by st.cache_resource so pickle files are read only
-    once across all sessions.
+    Loads rf_model.pkl and label_encoders.pkl. If they were saved with a different
+    scikit-learn version and cannot be loaded, the same model is retrained from
+    Food_Delivery_Times.csv (same cleaning, 80/20 split, random_state=42).
     """
-    with open(os.path.join(BASE_DIR, "rf_model.pkl"), "rb") as f:
-        model = pickle.load(f)
-    with open(os.path.join(BASE_DIR, "label_encoders.pkl"), "rb") as f:
-        encoders = pickle.load(f)
-    return model, encoders
+    try:
+        with open(os.path.join(BASE_DIR, "rf_model.pkl"), "rb") as f:
+            model = pickle.load(f)
+        with open(os.path.join(BASE_DIR, "label_encoders.pkl"), "rb") as f:
+            encoders = pickle.load(f)
+        return model, encoders
+    except Exception:
+        df, _ = mp.clean_dataframe(pd.read_csv(os.path.join(BASE_DIR, DATASET_FILENAME)))
+        trained = mp.train_model(df, list(mp.FEATURE_ORDER))
+        return trained.model, trained.encoders
 
 
 # ─────────────────────────────────────────────────────────────
